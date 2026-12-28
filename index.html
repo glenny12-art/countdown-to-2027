@@ -273,7 +273,15 @@
 
     .note-message {
       display: block;
-      font: 11px/1.35 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+      font: 11px/1.4 Georgia, "Times New Roman", serif;
+    }
+
+    .note-signoff {
+      display: block;
+      margin-top: 10px;
+      color: #704b3b;
+      font: italic 700 11px/1.4 Georgia, "Times New Roman", serif;
+      text-align: right;
     }
 
     .note-hint {
@@ -332,8 +340,26 @@
   <svg class="rose-bouquet left" viewBox="0 0 420 520" role="img" tabindex="0" aria-label="Interactive rose bouquet. Drag to rotate, pinch or scroll to zoom, or use arrow and plus-minus keys.">
     <defs>
       <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#7eb37d"/><stop offset="1" stop-color="#28564e"/></linearGradient>
-      <radialGradient id="petal" cx=".34" cy=".3" r=".8"><stop stop-color="#ffe0df"/><stop offset=".42" stop-color="#f58b9e"/><stop offset=".78" stop-color="#d84d76"/><stop offset="1" stop-color="#852748"/></radialGradient>
+      <linearGradient id="leaf-vein" x1="0" x2="1"><stop stop-color="#31594d"/><stop offset=".5" stop-color="#b0ca83"/><stop offset="1" stop-color="#31594d"/></linearGradient>
+      <radialGradient id="rose-petal" cx=".3" cy=".18" r=".9"><stop stop-color="#fff0e9"/><stop offset=".22" stop-color="#ffbec3"/><stop offset=".52" stop-color="#ee7189"/><stop offset=".8" stop-color="#bc385e"/><stop offset="1" stop-color="#752344"/></radialGradient>
+      <radialGradient id="rose-heart" cx=".35" cy=".25" r=".8"><stop stop-color="#ffb57e"/><stop offset=".45" stop-color="#a72e50"/><stop offset="1" stop-color="#541a37"/></radialGradient>
       <linearGradient id="wrap" x2="1" y2="1"><stop stop-color="#d5b6cf"/><stop offset="1" stop-color="#8d6c9e"/></linearGradient>
+      <g id="rose-head">
+        <g fill="url(#rose-petal)" stroke="#ffccd0" stroke-width="1">
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(72)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(144)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(216)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(288)"/>
+        </g>
+        <g fill="url(#rose-petal)" stroke="#ffd5d2" stroke-width=".8">
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(24)"/>
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(144)"/>
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(264)"/>
+        </g>
+        <path d="M-7 4C-17-5-5-18 3-12c8 6-1 14-5 9-3-4 2-8 5-5" fill="none" stroke="url(#rose-heart)" stroke-linecap="round" stroke-width="8"/>
+        <path d="M-14-13q7-8 13-10M14-15q6 5 5 11M-22 4q3 6 9 8" fill="none" stroke="#fff2e9" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.4"/>
+      </g>
     </defs>
     <g fill="none" stroke="#48765f" stroke-width="7" stroke-linecap="round">
       <path d="M204 470Q195 300 92 105M207 468Q223 290 305 94M209 468Q173 278 186 73M212 470Q276 320 359 167M205 470Q111 323 54 204"/>
@@ -343,32 +369,52 @@
       <path d="M181 265Q130 230 145 190Q190 203 196 252Q199 280 181 265Z"/><path d="M273 268Q317 229 352 246Q337 291 282 286Q258 284 273 268Z"/>
       <path d="M192 382Q141 345 157 313Q203 324 211 369Q214 398 192 382Z"/>
     </g>
-    <g fill="url(#petal)" stroke="#ffbdc6" stroke-width="2">
-      <g transform="translate(92 105)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(305 94) scale(.9)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(186 73) scale(1.08)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(359 167) scale(.77)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(54 204) scale(.83)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
+    <g fill="none" stroke="url(#leaf-vein)" stroke-linecap="round" stroke-width="1.5" opacity=".78">
+      <path d="M152 313Q126 278 99 255M246 342Q280 328 317 331M184 264Q166 226 151 197M278 269Q315 250 344 250M197 381Q183 347 166 319"/>
     </g>
+    <use href="#rose-head" transform="translate(92 105) scale(1.04)"/>
+    <use href="#rose-head" transform="translate(305 94) scale(.92) rotate(14)"/>
+    <use href="#rose-head" transform="translate(186 73) scale(1.12) rotate(-11)"/>
+    <use href="#rose-head" transform="translate(359 167) scale(.79) rotate(18)"/>
+    <use href="#rose-head" transform="translate(54 204) scale(.85) rotate(-16)"/>
     <path d="M126 369L207 507l87-140Q213 392 126 369Z" fill="url(#wrap)" opacity=".78"/>
+    <path d="M145 385Q184 430 207 497M277 382Q237 433 214 496M139 382Q201 405 283 379" fill="none" stroke="#f4d9e6" stroke-opacity=".45" stroke-width="2"/>
     <path d="M206 481q-28 31-54 4 23-24 54-4 29-25 56-3-25 29-56 3Z" fill="#f0c2d6"/>
   </svg>
   <svg class="rose-bouquet right" viewBox="0 0 420 520" role="img" tabindex="0" aria-label="Interactive rose bouquet. Drag to rotate, pinch or scroll to zoom, or use arrow and plus-minus keys.">
     <defs>
       <linearGradient id="leaf2" x2="0" y2="1"><stop stop-color="#7eb37d"/><stop offset="1" stop-color="#28564e"/></linearGradient>
-      <radialGradient id="petal2" cx=".34" cy=".3" r=".8"><stop stop-color="#ffe0df"/><stop offset=".42" stop-color="#f58b9e"/><stop offset=".78" stop-color="#d84d76"/><stop offset="1" stop-color="#852748"/></radialGradient>
+      <linearGradient id="leaf-vein2" x1="0" x2="1"><stop stop-color="#31594d"/><stop offset=".5" stop-color="#b0ca83"/><stop offset="1" stop-color="#31594d"/></linearGradient>
+      <radialGradient id="rose-petal2" cx=".3" cy=".18" r=".9"><stop stop-color="#fff0e9"/><stop offset=".22" stop-color="#ffbec3"/><stop offset=".52" stop-color="#ee7189"/><stop offset=".8" stop-color="#bc385e"/><stop offset="1" stop-color="#752344"/></radialGradient>
+      <radialGradient id="rose-heart2" cx=".35" cy=".25" r=".8"><stop stop-color="#ffb57e"/><stop offset=".45" stop-color="#a72e50"/><stop offset="1" stop-color="#541a37"/></radialGradient>
       <linearGradient id="wrap2" x2="1" y2="1"><stop stop-color="#d5b6cf"/><stop offset="1" stop-color="#8d6c9e"/></linearGradient>
+      <g id="rose-head2">
+        <g fill="url(#rose-petal2)" stroke="#ffccd0" stroke-width="1">
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(72)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(144)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(216)"/>
+          <path d="M0 5C-13 0-29-7-27-23c2-13 15-18 23-5C3-43 19-37 21-23 23-8 10 1 0 5Z" transform="rotate(288)"/>
+        </g>
+        <g fill="url(#rose-petal2)" stroke="#ffd5d2" stroke-width=".8">
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(24)"/>
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(144)"/>
+          <path d="M0 3C-9-1-18-8-15-18c2-8 10-10 15-2 5-9 14-7 16 1 2 9-7 17-16 22Z" transform="rotate(264)"/>
+        </g>
+        <path d="M-7 4C-17-5-5-18 3-12c8 6-1 14-5 9-3-4 2-8 5-5" fill="none" stroke="url(#rose-heart2)" stroke-linecap="round" stroke-width="8"/>
+        <path d="M-14-13q7-8 13-10M14-15q6 5 5 11M-22 4q3 6 9 8" fill="none" stroke="#fff2e9" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.4"/>
+      </g>
     </defs>
     <g fill="none" stroke="#48765f" stroke-width="7" stroke-linecap="round"><path d="M204 470Q195 300 92 105M207 468Q223 290 305 94M209 468Q173 278 186 73M212 470Q276 320 359 167M205 470Q111 323 54 204"/></g>
     <g fill="url(#leaf2)"><path d="M150 313Q88 292 85 248Q133 247 162 299Q175 331 150 313Z"/><path d="M239 335Q296 307 329 326Q306 370 247 355Q222 350 239 335Z"/><path d="M181 265Q130 230 145 190Q190 203 196 252Q199 280 181 265Z"/><path d="M273 268Q317 229 352 246Q337 291 282 286Q258 284 273 268Z"/><path d="M192 382Q141 345 157 313Q203 324 211 369Q214 398 192 382Z"/></g>
-    <g fill="url(#petal2)" stroke="#ffbdc6" stroke-width="2">
-      <g transform="translate(92 105)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(305 94) scale(.9)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(186 73) scale(1.08)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(359 167) scale(.77)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-      <g transform="translate(54 204) scale(.83)"><circle r="32"/><circle cx="-17" cy="-5" r="17"/><circle cx="16" cy="-9" r="17"/><circle cx="-8" cy="17" r="17"/><circle cx="12" cy="15" r="16"/><circle r="11" fill="#9d3158"/></g>
-    </g>
+    <g fill="none" stroke="url(#leaf-vein2)" stroke-linecap="round" stroke-width="1.5" opacity=".78"><path d="M152 313Q126 278 99 255M246 342Q280 328 317 331M184 264Q166 226 151 197M278 269Q315 250 344 250M197 381Q183 347 166 319"/></g>
+    <use href="#rose-head2" transform="translate(92 105) scale(1.04)"/>
+    <use href="#rose-head2" transform="translate(305 94) scale(.92) rotate(14)"/>
+    <use href="#rose-head2" transform="translate(186 73) scale(1.12) rotate(-11)"/>
+    <use href="#rose-head2" transform="translate(359 167) scale(.79) rotate(18)"/>
+    <use href="#rose-head2" transform="translate(54 204) scale(.85) rotate(-16)"/>
     <path d="M126 369L207 507l87-140Q213 392 126 369Z" fill="url(#wrap2)" opacity=".78"/>
+    <path d="M145 385Q184 430 207 497M277 382Q237 433 214 496M139 382Q201 405 283 379" fill="none" stroke="#f4d9e6" stroke-opacity=".45" stroke-width="2"/>
     <path d="M206 481q-28 31-54 4 23-24 54-4 29-25 56-3-25 29-56 3Z" fill="#f0c2d6"/>
   </svg>
 
@@ -392,11 +438,11 @@
       <div class="bouquet-stage">
       <svg class="tulips" id="tulip-bouquet" viewBox="0 0 420 390" role="img" tabindex="0" aria-label="Interactive tulip bouquet. Drag to rotate, pinch or scroll to zoom, or use arrow and plus-minus keys.">
         <defs>
-          <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f3d9ba"/><stop offset="1" stop-color="#ba8d93"/></linearGradient>
-          <linearGradient id="green" x2="0" y2="1"><stop stop-color="#9dce8a"/><stop offset="1" stop-color="#42785d"/></linearGradient>
-          <linearGradient id="tulipPink" x2="0" y2="1"><stop stop-color="#ffb3ca"/><stop offset="1" stop-color="#d7477b"/></linearGradient>
-          <linearGradient id="tulipGold" x2="0" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#ee8c46"/></linearGradient>
-          <linearGradient id="tulipPurple" x2="0" y2="1"><stop stop-color="#d6b2ff"/><stop offset="1" stop-color="#8052bb"/></linearGradient>
+          <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f7e6ce"/><stop offset=".48" stop-color="#e5c6b1"/><stop offset="1" stop-color="#a98289"/></linearGradient>
+          <linearGradient id="green" x1=".2" x2=".8" y2="1"><stop stop-color="#c0dc91"/><stop offset=".35" stop-color="#79a96e"/><stop offset=".72" stop-color="#588c62"/><stop offset="1" stop-color="#315c4d"/></linearGradient>
+          <radialGradient id="tulipPink" cx=".34" cy=".2" r=".88"><stop stop-color="#fff1e9"/><stop offset=".24" stop-color="#ffd0d6"/><stop offset=".58" stop-color="#f17c9d"/><stop offset=".85" stop-color="#d7477b"/><stop offset="1" stop-color="#9e315d"/></radialGradient>
+          <radialGradient id="tulipGold" cx=".34" cy=".2" r=".88"><stop stop-color="#fff5cb"/><stop offset=".26" stop-color="#ffebad"/><stop offset=".6" stop-color="#f4b963"/><stop offset=".87" stop-color="#dc8246"/><stop offset="1" stop-color="#a74e3b"/></radialGradient>
+          <radialGradient id="tulipPurple" cx=".34" cy=".2" r=".88"><stop stop-color="#f7eaff"/><stop offset=".26" stop-color="#e7d2ff"/><stop offset=".6" stop-color="#b48be5"/><stop offset=".87" stop-color="#8256bc"/><stop offset="1" stop-color="#563d83"/></radialGradient>
         </defs>
         <g fill="none" stroke="#5d986b" stroke-width="8" stroke-linecap="round">
           <path d="M197 345Q170 182 92 88M202 347Q208 174 191 60M205 347Q244 170 292 91M210 347Q168 204 148 129M216 347Q280 213 340 139M206 346Q228 200 244 122"/>
@@ -406,13 +452,24 @@
           <path d="M179 215Q136 181 151 147Q190 162 193 204Q195 228 179 215Z"/><path d="M266 217Q308 184 333 203Q315 243 271 235Q250 231 266 217Z"/>
           <path d="M198 295Q153 272 162 241Q204 247 216 283Q222 307 198 295Z"/>
         </g>
-        <g stroke="#fff0df" stroke-width="2">
+        <g stroke="#fff0df" stroke-width="1.2" stroke-linejoin="round">
           <path d="M92 93Q63 74 79 42Q94 50 96 67Q111 46 128 48Q136 79 103 96Z" fill="url(#tulipPink)"/>
           <path d="M191 65Q160 46 176 15Q193 24 194 41Q210 20 226 23Q234 53 202 68Z" fill="url(#tulipGold)"/>
           <path d="M292 96Q263 76 279 44Q295 52 296 69Q312 47 329 51Q337 82 304 99Z" fill="url(#tulipPurple)"/>
           <path d="M148 134Q119 115 135 84Q151 92 152 109Q168 87 184 91Q192 121 160 137Z" fill="url(#tulipGold)"/>
           <path d="M340 144Q311 124 327 93Q343 101 344 118Q360 96 377 100Q385 131 352 147Z" fill="url(#tulipPink)"/>
           <path d="M244 127Q215 107 231 76Q247 84 248 101Q264 79 281 83Q289 114 256 130Z" fill="url(#tulipPurple)"/>
+        </g>
+        <g fill="none" stroke="#fff8e8" stroke-linecap="round" stroke-opacity=".5" stroke-width="1.6">
+          <path d="M99 91Q94 72 98 55M105 91Q116 71 120 57"/>
+          <path d="M198 64Q188 43 193 27M205 64Q219 43 220 31"/>
+          <path d="M299 95Q290 75 295 57M305 95Q319 74 323 59"/>
+          <path d="M155 133Q146 115 151 96M162 133Q175 113 178 100"/>
+          <path d="M347 143Q338 125 343 106M354 143Q369 123 372 109"/>
+          <path d="M251 126Q242 108 247 88M258 126Q271 106 275 93"/>
+        </g>
+        <g fill="none" stroke="#d8e8ac" stroke-linecap="round" stroke-opacity=".66" stroke-width="1.5">
+          <path d="M147 256Q135 228 111 202M242 260Q270 249 303 252M180 215Q167 185 156 156M268 217Q296 207 324 207M200 294Q188 268 168 249"/>
         </g>
         <path d="M95 231Q207 264 337 228L279 374Q215 398 151 373Z" fill="url(#paper)" opacity=".96"/>
         <path d="M96 231Q212 281 337 228L319 273Q207 300 116 270Z" fill="#fae7d2" opacity=".7"/>
@@ -421,8 +478,9 @@
       </svg>
 
       <button class="sticky-note" id="message-note" type="button" aria-expanded="false" aria-controls="message">
-        <span class="note-heading">For my lovely sis ♡</span>
-        <span class="note-message" id="message">Happy New Year sis, I hope your 2027 will be full of laughter, wonderous moment with your love ones and full of blessings. Don't forget to take care of yourself and always stay beautiful and cute, and must of all sis always slay. That's sis, once again Happy New Year</span>
+        <span class="note-heading">Happy New Year, Sis!</span>
+        <span class="note-message" id="message">I hope your 2027 is filled with laughter, wonderful moments with your loved ones, and abundant blessings. Please remember to take good care of yourself and continue to stay beautiful and cute. Above all, Sis, always keep slaying, no matter what challenges come your way. And if you ever have a problem or need to vent, you can always talk to me.<br><br>That is all, Sis. Once again, Happy New Year, and enjoy!</span>
+        <span class="note-signoff">Yours Truly,<br>Elmark</span>
         <span class="note-hint" id="note-hint">Tap to open your note</span>
       </button>
       <div class="arrow-guide" aria-hidden="true">
