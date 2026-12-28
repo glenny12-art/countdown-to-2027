@@ -54,6 +54,7 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      image-rendering: pixelated;
       will-change: transform;
     }
 
@@ -223,6 +224,7 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      image-rendering: pixelated;
       will-change: transform;
     }
 
@@ -499,7 +501,7 @@
       const status = document.getElementById('status');
       const alertButton = document.getElementById('alerts');
       const noteButton = document.getElementById('message-note');
-      const tulipBouquet = document.getElementById('tulip-bouquet');
+      let tulipBouquet;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const particles = [];
       let audioContext;
@@ -514,6 +516,48 @@
         canvas.width = Math.round(window.innerWidth * dpr);
         canvas.height = Math.round(window.innerHeight * dpr);
         context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function pixelateFlower(source, pixelSize = 4) {
+        const [viewWidth, viewHeight] = source.viewBox.baseVal.width
+          ? [source.viewBox.baseVal.width, source.viewBox.baseVal.height]
+          : [420, 390];
+        const pixelCanvas = document.createElement('canvas');
+        pixelCanvas.width = Math.ceil(viewWidth / pixelSize);
+        pixelCanvas.height = Math.ceil(viewHeight / pixelSize);
+        pixelCanvas.className = `${source.getAttribute('class') || ''} pixel-art`.trim();
+        pixelCanvas.id = source.id;
+        pixelCanvas.tabIndex = source.tabIndex;
+        pixelCanvas.setAttribute('role', source.getAttribute('role') || 'img');
+        pixelCanvas.setAttribute('aria-label', source.getAttribute('aria-label') || 'Pixel-art flower bouquet');
+
+        const vectorCopy = source.cloneNode(true);
+        vectorCopy.removeAttribute('class');
+        vectorCopy.removeAttribute('style');
+        vectorCopy.removeAttribute('role');
+        vectorCopy.removeAttribute('tabindex');
+        vectorCopy.removeAttribute('aria-label');
+        vectorCopy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        vectorCopy.setAttribute('width', String(viewWidth));
+        vectorCopy.setAttribute('height', String(viewHeight));
+        const objectUrl = URL.createObjectURL(new Blob(
+          [new XMLSerializer().serializeToString(vectorCopy)],
+          { type: 'image/svg+xml;charset=utf-8' }
+        ));
+        const image = new Image();
+        image.onload = () => {
+          const pixelContext = pixelCanvas.getContext('2d');
+          pixelContext.imageSmoothingEnabled = false;
+          pixelContext.drawImage(image, 0, 0, pixelCanvas.width, pixelCanvas.height);
+          URL.revokeObjectURL(objectUrl);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          status.textContent = 'The pixel-art flowers could not be drawn. Please refresh the page to try again.';
+        };
+        image.src = objectUrl;
+        source.replaceWith(pixelCanvas);
+        return pixelCanvas;
       }
 
       function attachBouquetControls(bouquet) {
@@ -762,8 +806,11 @@
         });
       });
 
-      document.querySelectorAll('.rose-bouquet').forEach(attachBouquetControls);
-      attachBouquetControls(tulipBouquet);
+      document.querySelectorAll('.rose-bouquet, .tulips').forEach(source => {
+        const pixelCanvas = pixelateFlower(source);
+        if (pixelCanvas.id === 'tulip-bouquet') tulipBouquet = pixelCanvas;
+        attachBouquetControls(pixelCanvas);
+      });
 
       noteButton.addEventListener('click', () => {
         const isExpanded = noteButton.classList.toggle('expanded');
