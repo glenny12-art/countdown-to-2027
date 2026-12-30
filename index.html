@@ -264,7 +264,20 @@
 
     .sticky-note:hover { transform: rotate(1deg) translateY(-3px); box-shadow: 3px 9px 18px rgba(0, 0, 0, .4); }
     .sticky-note:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
-    .sticky-note.expanded { top: 35%; left: 34%; width: 64%; max-height: 250px; transform: rotate(0); }
+    .sticky-note.expanded {
+      top: 35%;
+      left: 34%;
+      width: 64%;
+      max-height: min(75svh, 480px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(112, 75, 59, .45) transparent;
+      scrollbar-gutter: stable;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      transform: rotate(0);
+    }
 
     .note-heading {
       display: block;
@@ -314,7 +327,7 @@
       .gift { width: 100%; min-height: 0; }
       .bouquet-stage { width: min(370px, 94vw); }
       .sticky-note { top: 57%; left: 48%; width: 48%; max-height: 74px; padding: 10px 10px 8px; }
-      .sticky-note.expanded { top: 38%; left: 30%; width: 68%; max-height: 265px; }
+      .sticky-note.expanded { top: 38%; left: 30%; width: 68%; max-height: 65svh; }
       .note-heading { font-size: 12px; }
       .note-message { font-size: 10px; line-height: 1.32; }
       .arrow-guide { top: 82%; left: 69%; font-size: 7px; }
@@ -480,9 +493,9 @@
       </svg>
 
       <button class="sticky-note" id="message-note" type="button" aria-expanded="false" aria-controls="message">
-        <span class="note-heading">Happy New Year, Love!</span>
-        <span class="note-message" id="message">I hope your 2027 is filled with laughter, wonderful moments with your loved ones, and abundant blessings. Please remember to take good care of yourself and continue to stay beautiful and cute. Above all, Love, always keep slaying, no matter what challenges come your way. And if you ever have a problem or need to vent, you can always talk to me.<br><br>That is all, Love. Once again, Happy New Year, and enjoy!</span>
-        <span class="note-signoff">Yours Truly,<br>Elmark</span>
+        <span class="note-heading">Dear Mocha,</span>
+        <span class="note-message" id="message">Happy New Year love, I hope your 2027 will be full of laughter, wondrous moments with your loved ones, and full of blessings. Don’t forget to take care of yourself and always stay beautiful and cute. And most of all love, always slay no matter what the problem, always slay.<br><br>By the way love, if you have a problem and you need to rant, you can rant to me.<br><br>That’s all love, once again Happy New Year and enjoy.</span>
+        <span class="note-signoff">Yours Truly,<br>Samael your baby</span>
         <span class="note-hint" id="note-hint">Tap to open your note</span>
       </button>
       <div class="arrow-guide" aria-hidden="true">
@@ -763,12 +776,12 @@
         document.body.classList.add('celebration');
         document.getElementById('countdown').hidden = true;
         document.getElementById('title').classList.add('celebration');
-        status.textContent = 'It’s midnight! Happy New Year, Love! Your note is waiting below.';
+        status.textContent = 'It’s midnight! Happy New Year, Mocha! Your note is waiting below.';
         playChime();
         if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('Happy New Year, Love! 🎆', {
+          new Notification('Happy New Year, Mocha! 🎆', {
             body: 'It’s 2027! Your New Year message and tulips are waiting.',
             icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">💐</text></svg>'
           });
