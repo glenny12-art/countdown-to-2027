@@ -1,2 +1,2 @@
 # countdown-to-2027
-Interactive New Year countdown for Lauren
+Interactive New Year countdown for Mocha

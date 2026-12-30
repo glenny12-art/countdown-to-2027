@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#120d25">
-  <meta name="description" content="A little New Year surprise for Lauren, with a countdown, flowers, fireworks, and a note from her brother.">
-  <title>A New Year Surprise for Lauren</title>
+  <meta name="description" content="A little New Year surprise for Mocha, with a countdown, flowers, fireworks, and a note from her brother.">
+  <title>A New Year Surprise for Mocha</title>
   <style>
     :root {
       color-scheme: dark;
@@ -480,8 +480,8 @@
       </svg>
 
       <button class="sticky-note" id="message-note" type="button" aria-expanded="false" aria-controls="message">
-        <span class="note-heading">Happy New Year, Sis!</span>
-        <span class="note-message" id="message">I hope your 2027 is filled with laughter, wonderful moments with your loved ones, and abundant blessings. Please remember to take good care of yourself and continue to stay beautiful and cute. Above all, Sis, always keep slaying, no matter what challenges come your way. And if you ever have a problem or need to vent, you can always talk to me.<br><br>That is all, Sis. Once again, Happy New Year, and enjoy!</span>
+        <span class="note-heading">Happy New Year, Love!</span>
+        <span class="note-message" id="message">I hope your 2027 is filled with laughter, wonderful moments with your loved ones, and abundant blessings. Please remember to take good care of yourself and continue to stay beautiful and cute. Above all, Love, always keep slaying, no matter what challenges come your way. And if you ever have a problem or need to vent, you can always talk to me.<br><br>That is all, Love. Once again, Happy New Year, and enjoy!</span>
         <span class="note-signoff">Yours Truly,<br>Elmark</span>
         <span class="note-hint" id="note-hint">Tap to open your note</span>
       </button>
@@ -763,12 +763,12 @@
         document.body.classList.add('celebration');
         document.getElementById('countdown').hidden = true;
         document.getElementById('title').classList.add('celebration');
-        status.textContent = 'It’s midnight! Happy New Year, sis! Your note is waiting below.';
+        status.textContent = 'It’s midnight! Happy New Year, Love! Your note is waiting below.';
         playChime();
         if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('Happy New Year, sis! 🎆', {
+          new Notification('Happy New Year, Love! 🎆', {
             body: 'It’s 2027! Your New Year message and tulips are waiting.',
             icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">💐</text></svg>'
           });
